@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Entr’acte : une salle pleine, personne seul</title>
+<meta name="claude:search" content="Site de démonstration d’Entr’acte, application IA de marketing digital pour le théâtre et la musique. On y choisit une humeur pour trouver un spectacle et rejoindre un groupe, ou on simule la génération d’une campagne par trois agents. Suit les sept étapes d’un projet étudiant. Style bordeaux et crème.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#fbf6ee;--card:#fff;--text:#2a1a1f;--muted:#6b5a5f;--accent:#8c1c3a;--on:#fff;--accent-bg:#f6e3e8;--gold:#b8862b;--ok:#2f7d4f;--line:#e6d9cc;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1a1216;--card:#261a20;--text:#f3e9e4;--muted:#b9a8ae;--accent:#e58aa3;--on:#1a1216;--accent-bg:#3a1d28;--gold:#e0b45a;--ok:#6fcf97;--line:#3b2a31;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1a1216;--card:#261a20;--text:#f3e9e4;--muted:#b9a8ae;--accent:#e58aa3;--on:#1a1216;--accent-bg:#3a1d28;--gold:#e0b45a;--ok:#6fcf97;--line:#3b2a31;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 Georgia,"Times New Roman",serif}
+h1,h2,h3,button,select,.sans,nav,th,td{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:0 20px}
+nav{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;padding:14px 0;font-size:14px}
+nav b{color:var(--accent);font-size:19px;margin-right:auto}
+nav a{color:var(--muted);text-decoration:none}nav a:hover{color:var(--accent)}
+.hero{text-align:center;padding:40px 0 28px}
+.tag{display:inline-block;background:var(--accent-bg);color:var(--accent);font:600 13px system-ui,sans-serif;padding:5px 14px;border-radius:99px}
+.hero h1{font-size:clamp(34px,7vw,58px);line-height:1.1;margin:16px 0 12px}
+.hero h1 em{color:var(--accent)}
+.hero p{max-width:600px;margin:0 auto;color:var(--muted);font-size:18px}
+section{padding:40px 0;border-top:1px solid var(--line)}
+h2{font-size:28px;margin:0 0 6px}
+h2 small{display:block;color:var(--gold);font-size:13px;letter-spacing:.08em;margin-bottom:4px}
+.lead{color:var(--muted);margin:0 0 22px;max-width:680px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.card h3{margin:0 0 8px;font-size:18px;color:var(--accent)}
+.card p{margin:0;color:var(--muted);font-size:15px}
+.step{font:700 13px system-ui,sans-serif;color:var(--gold);margin-bottom:6px}
+button,select{font-size:15px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--text);padding:9px 16px;cursor:pointer}
+button.p{background:var(--accent);color:var(--on);border-color:var(--accent);font-weight:600}
+button:hover{border-color:var(--accent)}
+button[disabled]{opacity:.5;cursor:default}
+.moods{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.moods button.on{background:var(--accent-bg);border-color:var(--accent);color:var(--accent)}
+.res{margin-top:12px;font-size:15px;min-height:24px}
+.show{background:var(--accent-bg);border-radius:12px;padding:14px;margin-bottom:10px}
+.show b{color:var(--accent)}
+.ok{color:var(--ok);font-weight:600}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.ag{display:flex;gap:8px;align-items:center;padding:4px 0;color:var(--muted);font-size:14px}
+.ag.d{color:var(--text)}
+.post{background:var(--bg);border:1px dashed var(--accent);border-radius:12px;padding:12px;margin-top:8px;font-size:15px}
+.flow{display:grid;gap:8px;max-width:560px;margin:0 auto}
+.fs{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;padding:11px 16px;font-size:15px}
+.fs b{font-family:system-ui,sans-serif;color:var(--accent)}
+.ar{text-align:center;color:var(--gold);line-height:1}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px;background:var(--card)}
+th,td{padding:10px 14px;text-align:left;border-bottom:1px solid var(--line)}
+th{background:var(--accent-bg);color:var(--accent)}
+.quote{background:var(--accent-bg);border-radius:14px;padding:18px;font-size:17px;font-style:italic;margin-top:18px}
+footer{text-align:center;color:var(--muted);font:14px system-ui,sans-serif;padding:30px 0 26px;border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav><b>Entr’acte</b><a href="#demo">Démo</a><a href="#probleme">Problème</a><a href="#fonctions">Fonctionnalités</a><a href="#ia">IA</a><a href="#donnees">Données</a><a href="#schema">Schéma</a><a href="#scenario">Scénario</a><a href="#ethique">Éthique</a></nav>
+
+<header class="hero">
+<span class="tag">Marketing digital × Théâtre et musique × IA</span>
+<h1>Une salle pleine,<br><em>personne seul.</em></h1>
+<p>Entr’acte prépare la promotion des artistes et réunit les spectateurs en petits groupes. Essayez les deux côtés ci-dessous.</p>
+</header>
+
+<section id="demo" style="border-top:0;padding-top:10px">
+<div class="grid">
+<div class="card">
+<div class="step">CÔTÉ SPECTATEUR</div><h3>1. Quelle est votre humeur ?</h3>
+<div class="moods" id="moods"></div>
+<div class="res" id="sres">Choisissez une humeur pour voir le spectacle proposé.</div>
+</div>
+<div class="card">
+<div class="step">CÔTÉ ARTISTE</div><h3>2. Créer ma campagne</h3>
+<div class="row">
+<select id="sh" aria-label="Spectacle"></select>
+<select id="pub" aria-label="Public"><option>étudiants</option><option>familles</option><option>amateurs de musique</option></select>
+<select id="ton" aria-label="Ton"><option>humoristique</option><option>émouvant</option><option>festif</option></select>
+</div>
+<button class="p" id="gen">Lancer les agents</button>
+<div class="res" id="ares"></div>
+</div>
+</div>
+<p class="sans" style="color:var(--muted);font-size:13px;margin-top:12px">Démonstration avec des données fictives : aucune vraie IA n’est connectée.</p>
+</section>
+
+<section id="probleme">
+<h2><small>ÉTAPE 1 · DU PROBLÈME À L’IDÉE</small>Des salles vides, des soirées seules.</h2>
+<p class="lead">Les spectacles existent, mais ceux qui les créent et ceux qui les cherchent ne se rencontrent pas.</p>
+<div class="grid">
+<div class="card"><h3>L’artiste</h3><p>Troupes et musiciens indépendants n’ont ni temps ni budget pour se promouvoir.</p></div>
+<div class="card"><h3>Le spectateur</h3><p>Beaucoup de jeunes n’osent pas sortir seuls et ne savent pas quoi choisir.</p></div>
+<div class="card"><h3>La solution</h3><p>Une application qui crée la promotion de l’artiste et forme des groupes pour sortir ensemble. <b>Entr’acte</b> : la pause entre deux actes, où l’on se rencontre.</p></div>
+</div>
+</section>
+
+<section id="fonctions">
+<h2><small>ÉTAPE 2 · FONCTIONNALITÉS ET ORIGINALITÉ</small>Trois services, une promesse.</h2>
+<div class="grid">
+<div class="card"><div class="step">01</div><h3>Kit de campagne</h3><p>Affiche, posts et newsletter générés depuis le dossier réel du spectacle.</p></div>
+<div class="card"><div class="step">02</div><h3>Recommandation par émotion</h3><p>« J’ai besoin de rire » donne un spectacle adapté et un court aperçu.</p></div>
+<div class="card"><div class="step">03</div><h3>Sortir à plusieurs</h3><p>Groupes de 3 à 5 personnes, brise-glaces avant, discussion après.</p></div>
+</div>
+<div class="scroll" style="margin-top:20px"><table>
+<tr><th>Critère</th><th>Billetterie classique</th><th>Entr’acte</th></tr>
+<tr><td>Choix du spectacle</td><td>Par genre ou date</td><td>Par émotion</td></tr>
+<tr><td>Promotion de l’artiste</td><td>À sa charge</td><td>Générée et vérifiée</td></tr>
+<tr><td>Solitude du public</td><td>Ignorée</td><td>Groupes de sortie</td></tr>
+</table></div>
+<div class="quote">Originalité : la promotion de l’artiste devient un moyen de briser la solitude du public.</div>
+</section>
+
+<section id="ia">
+<h2><small>ÉTAPE 3 · APPROCHE IA</small>Trois agents et une mémoire fiable.</h2>
+<p class="lead">Choix : multi-agents + RAG. Le RAG apporte dates, prix, synopsis et ton de la troupe, pour que l’IA n’invente jamais. Séparer les rôles rend le contrôle plus fiable. Un agent unique reste possible pour une première version.</p>
+<div class="grid">
+<div class="card"><h3>Agent stratège</h3><p>Consulte l’agenda et le RAG, puis définit la campagne selon le public visé.</p></div>
+<div class="card"><h3>Agent rédacteur</h3><p>Transforme la stratégie en affiche, posts par réseau et newsletter.</p></div>
+<div class="card"><h3>Agent contrôleur</h3><p>Compare chaque texte aux sources et renvoie au rédacteur en cas d’erreur.</p></div>
+</div>
+</section>
+
+<section id="donnees">
+<h2><small>ÉTAPE 4 · DONNÉES, CONNAISSANCES ET OUTILS</small>Juste les données utiles.</h2>
+<div class="scroll"><table>
+<tr><th>Données</th><th>Source</th><th>Utilité</th></tr>
+<tr><td>Objectif et public visé</td><td>Formulaire de l’artiste</td><td>Personnaliser</td></tr>
+<tr><td>Dates, lieu, prix, places</td><td>Agenda du spectacle</td><td>Vérifier les faits</td></tr>
+<tr><td>Synopsis, ton de la troupe</td><td>Documents (RAG)</td><td>Respecter l’identité</td></tr>
+<tr><td>Humeur et disponibilités</td><td>Saisie du spectateur</td><td>Recommander et grouper</td></tr>
+</table></div>
+<p class="lead" style="margin-top:14px">Modèle : un modèle de langage (GPT ou Gemini). Outils : agenda, recherche documentaire, génération de visuels en option. Le groupement utilise un simple algorithme de compatibilité.</p>
+</section>
+
+<section id="schema">
+<h2><small>ÉTAPE 5 · SCHÉMA DE FONCTIONNEMENT</small>Des entrées au résultat.</h2>
+<div class="flow">
+<div class="fs"><b>Entrées</b> : spectacle, objectif, public, réseau social</div><div class="ar">▼</div>
+<div class="fs"><b>① Stratège</b> : consulte agenda et RAG, définit la campagne</div><div class="ar">▼</div>
+<div class="fs"><b>② Rédacteur</b> : produit affiche, posts, newsletter</div><div class="ar">▼</div>
+<div class="fs"><b>③ Contrôleur</b> : vérifie dates, prix, lieu</div><div class="ar">▼</div>
+<div class="fs"><b>Validation humaine</b> : campagne prête à publier</div><div class="ar">▼</div>
+<div class="fs"><b>Spectateur</b> : humeur, recommandation, groupe, brise-glaces</div>
+</div>
+</section>
+
+<section id="scenario">
+<h2><small>ÉTAPE 6 · SCÉNARIO CONCRET</small>Une comédie, 60 places libres.</h2>
+<p class="lead">Une troupe étudiante de Tunis joue le vendredi à 19 h, 12 DT (données fictives).</p>
+<div class="grid">
+<div class="card"><h3>La metteuse en scène</h3><p>Choisit « étudiants » et un ton humoristique. Les trois agents préparent la campagne, elle la valide.</p></div>
+<div class="card"><h3>Samia, spectatrice</h3><p>Écrit « j’ai besoin de rire », reçoit la comédie et rejoint un groupe de 4 personnes.</p></div>
+</div>
+<div class="quote">« Vendredi 19 h, venez rire pour 12 DT. Réservez, et rejoignez un groupe si vous venez seul(e) ! »</div>
+</section>
+
+<section id="ethique">
+<h2><small>ÉTAPE 7 · CONTRAINTES ET RESPONSABILITÉ</small>Une IA utile, jamais seule.</h2>
+<div class="grid">
+<div class="card"><h3>Coûts de l’IA</h3><p>On ne régénère que les contenus modifiés et on réutilise les kits validés.</p></div>
+<div class="card"><h3>Fiabilité</h3><p>Un prix ou une date erronés trompent le public : contrôle par l’agent, validation humaine.</p></div>
+<div class="card"><h3>Sécurité des rencontres</h3><p>Lieux publics, consentement, signalement possible, aucune donnée partagée sans accord.</p></div>
+</div>
+</section>
+
+<footer>Entr’acte · Projet académique · Idéation et IA en Marketing Digital</footer>
+</div>
+<script>
+var S=[
+{m:"Rire",t:"La Valise de Monsieur Hamdi",g:"comédie",j:"vendredi 19 h",p:12,n:60,q:"Quelle est la dernière fois que vous avez ri aux larmes ?"},
+{m:"Nostalgie",t:"Soirée malouf et souvenirs",g:"concert",j:"samedi 20 h",p:15,n:35,q:"Quelle chanson vous ramène à votre enfance ?"},
+{m:"Émotion",t:"Le Dernier Train",g:"drame",j:"dimanche 18 h",p:10,n:48,q:"Quel personnage vous a le plus touché ?"},
+{m:"Danser",t:"Nuit électro-orientale",g:"concert",j:"samedi 22 h",p:18,n:80,q:"Quel est votre morceau pour faire danser tout le monde ?"}];
+var N=["Samia","Yassine","Lina","Omar","Nour"];
+var $=function(i){return document.getElementById(i)};
+S.forEach(function(s,i){
+var b=document.createElement("button");b.textContent=s.m;b.onclick=function(){pick(i,b)};$("moods").appendChild(b);
+var o=document.createElement("option");o.value=i;o.textContent=s.t;$("sh").appendChild(o)});
+function pick(i,b){
+document.querySelectorAll("#moods button").forEach(function(x){x.classList.remove("on")});b.classList.add("on");
+var s=S[i];
+$("sres").innerHTML='<div class="show"><b>'+s.t+'</b><br>'+s.g+' · '+s.j+' · '+s.p+' DT · '+s.n+' places libres</div><button class="p" id="jn">Rejoindre un groupe</button><div id="grp"></div>';
+$("jn").onclick=function(){
+var k=3+(i%3),l=N.slice(0,k-1).join(", ");
+$("grp").innerHTML='<p><span class="ok">✓ Groupe formé : vous + '+l+'.</span><br>Brise-glace avant le spectacle : « '+s.q+' »<br>Après : une question de discussion vous sera envoyée.</p>';
+$("jn").disabled=true}}
+var H={humoristique:"Préparez vos zygomatiques !",émouvant:"Une soirée qui vous touchera au cœur.",festif:"Une soirée pour célébrer ensemble !"};
+$("gen").onclick=function(){
+var s=S[$("sh").value],pb=$("pub").value,tn=$("ton").value,r=$("ares"),g=$("gen");
+g.disabled=true;
+var L=["Stratège : agenda et RAG consultés, cible « "+pb+" »","Rédacteur : texte rédigé, ton "+tn,"Contrôleur : date, prix et places vérifiés"];
+r.innerHTML="";
+L.forEach(function(x,i){setTimeout(function(){r.insertAdjacentHTML("beforeend",'<div class="ag d"><span class="ok">✓</span> '+x+'</div>')},500*(i+1))});
+setTimeout(function(){
+r.insertAdjacentHTML("beforeend",'<div class="post"><b>Post Instagram (brouillon)</b><br>'+s.t+' · '+s.j+' · '+s.p+' DT. '+H[tn]+' Réservez votre place, et rejoignez un groupe si vous venez seul(e) !</div><div class="row"><button class="p" id="val">Valider le brouillon</button></div>');
+$("val").onclick=function(){this.outerHTML='<span class="ok">✓ Validé par un humain : prête à publier</span>'};
+g.disabled=false},2000)};
+</script>
+</body>
+</html>
